@@ -1,0 +1,14 @@
+# Freddie Mac's terms forbid redistributing the dataset or anything that could recreate it.
+# Raw files, the database and loan-level outputs stay on this PC only.
+data/raw/*
+data/reference/*
+!data/raw/.gitkeep
+!data/reference/.gitkeep
+*.db
+*.zip
+*.txt
+!requirements.txt
+outputs/loan_level/
+.env
+__pycache__/
+.venv/

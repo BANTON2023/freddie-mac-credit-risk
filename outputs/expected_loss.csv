@@ -1,0 +1,4 @@
+vintage,loans,lent_musd,pd_as_built_pct,pd_recalibrated_pct,actual_default_24m_pct,el_as_built_normal_lgd_pct,el_as_built_downturn_lgd_pct,el_recalibrated_normal_lgd_pct,el_recalibrated_downturn_lgd_pct,realised_24m_loss_pct
+2007,50000,9128.5,4.0,1.67,4.99,0.347,1.387,0.147,0.577,2.156
+2012,50000,10342.2,1.43,0.57,0.57,0.147,0.468,0.059,0.186,0.107
+2019,50000,12728.7,2.54,1.03,1.22,0.231,0.834,0.093,0.336,0.066

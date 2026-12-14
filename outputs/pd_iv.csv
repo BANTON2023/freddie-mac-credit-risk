@@ -1,0 +1,15 @@
+trait,information_value,strength,in_model,excluded_because
+fico,1.3394,strong,True,
+channel,0.7034,strong,False,"proxy for year: 'TPO (unspecified)' exists only in 2007; broker/correspondent loans are almost all 2012/2019 and looked safe, but in 2019 they defaulted more than retail"
+dti,0.4054,strong,True,
+ltv,0.3572,strong,True,
+cltv,0.3459,strong,False,
+rate_spread,0.3398,strong,True,
+mi_pct,0.2968,medium,True,
+n_borrowers,0.1832,medium,True,
+loan_purpose,0.0986,weak,False,unstable: the riskiest purpose differs in every vintage
+original_upb,0.0232,weak,False,"proxy for year: loans grew bigger over time (avg $183k in 2007, $255k in 2019)"
+first_time_buyer,0.0168,useless,False,
+property_type,0.0088,useless,False,
+occupancy,0.0034,useless,False,
+n_units,0.0014,useless,False,

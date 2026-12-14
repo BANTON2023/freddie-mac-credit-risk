@@ -1,0 +1,284 @@
+cut_type,cut_value,from_state,to_state,n,from_total,pct
+all,All loans,Current,Current,8813335,8999104,97.936
+all,All loans,Current,30,67257,8999104,0.747
+all,All loans,Current,60,499,8999104,0.006
+all,All loans,Current,90+,404,8999104,0.004
+all,All loans,Current,REO,1,8999104,0.0
+all,All loans,Current,Paid off,116037,8999104,1.289
+all,All loans,Current,Loss exit,32,8999104,0.0
+all,All loans,Current,Sold / other exit,1539,8999104,0.017
+all,All loans,30,Current,45060,134161,33.587
+all,All loans,30,30,59549,134161,44.386
+all,All loans,30,60,28014,134161,20.881
+all,All loans,30,90+,201,134161,0.15
+all,All loans,30,REO,1,134161,0.001
+all,All loans,30,Paid off,1141,134161,0.85
+all,All loans,30,Loss exit,10,134161,0.007
+all,All loans,30,Sold / other exit,185,134161,0.138
+all,All loans,60,Current,5331,46120,11.559
+all,All loans,60,30,6336,46120,13.738
+all,All loans,60,60,15392,46120,33.374
+all,All loans,60,90+,18672,46120,40.486
+all,All loans,60,REO,1,46120,0.002
+all,All loans,60,Paid off,280,46120,0.607
+all,All loans,60,Loss exit,29,46120,0.063
+all,All loans,60,Sold / other exit,79,46120,0.171
+all,All loans,90+,Current,9536,183072,5.209
+all,All loans,90+,30,1228,183072,0.671
+all,All loans,90+,60,2268,183072,1.239
+all,All loans,90+,90+,163964,183072,89.563
+all,All loans,90+,REO,2683,183072,1.466
+all,All loans,90+,Paid off,927,183072,0.506
+all,All loans,90+,Loss exit,1909,183072,1.043
+all,All loans,90+,Sold / other exit,557,183072,0.304
+all,All loans,REO,REO,16847,19527,86.275
+all,All loans,REO,Loss exit,2656,19527,13.602
+all,All loans,REO,Sold / other exit,24,19527,0.123
+era,COVID 2020-21,Current,Current,1039143,1079521,96.26
+era,COVID 2020-21,Current,30,6775,1079521,0.628
+era,COVID 2020-21,Current,60,31,1079521,0.003
+era,COVID 2020-21,Current,90+,19,1079521,0.002
+era,COVID 2020-21,Current,Paid off,33243,1079521,3.079
+era,COVID 2020-21,Current,Sold / other exit,310,1079521,0.029
+era,COVID 2020-21,30,Current,4176,12505,33.395
+era,COVID 2020-21,30,30,3361,12505,26.877
+era,COVID 2020-21,30,60,4633,12505,37.049
+era,COVID 2020-21,30,90+,10,12505,0.08
+era,COVID 2020-21,30,Paid off,289,12505,2.311
+era,COVID 2020-21,30,Sold / other exit,36,12505,0.288
+era,COVID 2020-21,60,Current,826,6066,13.617
+era,COVID 2020-21,60,30,341,6066,5.621
+era,COVID 2020-21,60,60,995,6066,16.403
+era,COVID 2020-21,60,90+,3818,6066,62.941
+era,COVID 2020-21,60,Paid off,66,6066,1.088
+era,COVID 2020-21,60,Sold / other exit,20,6066,0.33
+era,COVID 2020-21,90+,Current,2655,28488,9.32
+era,COVID 2020-21,90+,30,177,28488,0.621
+era,COVID 2020-21,90+,60,262,28488,0.92
+era,COVID 2020-21,90+,90+,25018,28488,87.819
+era,COVID 2020-21,90+,REO,9,28488,0.032
+era,COVID 2020-21,90+,Paid off,297,28488,1.043
+era,COVID 2020-21,90+,Loss exit,20,28488,0.07
+era,COVID 2020-21,90+,Sold / other exit,50,28488,0.176
+era,COVID 2020-21,REO,REO,117,135,86.667
+era,COVID 2020-21,REO,Loss exit,18,135,13.333
+era,Crisis 2008-11,Current,Current,1495768,1542413,96.976
+era,Crisis 2008-11,Current,30,22079,1542413,1.431
+era,Crisis 2008-11,Current,60,202,1542413,0.013
+era,Crisis 2008-11,Current,90+,233,1542413,0.015
+era,Crisis 2008-11,Current,REO,1,1542413,0.0
+era,Crisis 2008-11,Current,Paid off,23978,1542413,1.555
+era,Crisis 2008-11,Current,Loss exit,18,1542413,0.001
+era,Crisis 2008-11,Current,Sold / other exit,134,1542413,0.009
+era,Crisis 2008-11,30,Current,13389,45538,29.402
+era,Crisis 2008-11,30,30,21145,45538,46.434
+era,Crisis 2008-11,30,60,10659,45538,23.407
+era,Crisis 2008-11,30,90+,100,45538,0.22
+era,Crisis 2008-11,30,REO,1,45538,0.002
+era,Crisis 2008-11,30,Paid off,233,45538,0.512
+era,Crisis 2008-11,30,Loss exit,3,45538,0.007
+era,Crisis 2008-11,30,Sold / other exit,8,45538,0.018
+era,Crisis 2008-11,60,Current,1531,17341,8.829
+era,Crisis 2008-11,60,30,2232,17341,12.871
+era,Crisis 2008-11,60,60,5945,17341,34.283
+era,Crisis 2008-11,60,90+,7558,17341,43.585
+era,Crisis 2008-11,60,Paid off,51,17341,0.294
+era,Crisis 2008-11,60,Loss exit,15,17341,0.087
+era,Crisis 2008-11,60,Sold / other exit,9,17341,0.052
+era,Crisis 2008-11,90+,Current,2550,69761,3.655
+era,Crisis 2008-11,90+,30,397,69761,0.569
+era,Crisis 2008-11,90+,60,769,69761,1.102
+era,Crisis 2008-11,90+,90+,63616,69761,91.191
+era,Crisis 2008-11,90+,REO,1405,69761,2.014
+era,Crisis 2008-11,90+,Paid off,123,69761,0.176
+era,Crisis 2008-11,90+,Loss exit,725,69761,1.039
+era,Crisis 2008-11,90+,Sold / other exit,176,69761,0.252
+era,Crisis 2008-11,REO,REO,6742,7868,85.689
+era,Crisis 2008-11,REO,Loss exit,1117,7868,14.197
+era,Crisis 2008-11,REO,Sold / other exit,9,7868,0.114
+era,Normal times,Current,Current,6278424,6377170,98.452
+era,Normal times,Current,30,38403,6377170,0.602
+era,Normal times,Current,60,266,6377170,0.004
+era,Normal times,Current,90+,152,6377170,0.002
+era,Normal times,Current,Paid off,58816,6377170,0.922
+era,Normal times,Current,Loss exit,14,6377170,0.0
+era,Normal times,Current,Sold / other exit,1095,6377170,0.017
+era,Normal times,30,Current,27495,76118,36.122
+era,Normal times,30,30,35043,76118,46.038
+era,Normal times,30,60,12722,76118,16.714
+era,Normal times,30,90+,91,76118,0.12
+era,Normal times,30,Paid off,619,76118,0.813
+era,Normal times,30,Loss exit,7,76118,0.009
+era,Normal times,30,Sold / other exit,141,76118,0.185
+era,Normal times,60,Current,2974,22713,13.094
+era,Normal times,60,30,3763,22713,16.568
+era,Normal times,60,60,8452,22713,37.212
+era,Normal times,60,90+,7296,22713,32.123
+era,Normal times,60,REO,1,22713,0.004
+era,Normal times,60,Paid off,163,22713,0.718
+era,Normal times,60,Loss exit,14,22713,0.062
+era,Normal times,60,Sold / other exit,50,22713,0.22
+era,Normal times,90+,Current,4331,84823,5.106
+era,Normal times,90+,30,654,84823,0.771
+era,Normal times,90+,60,1237,84823,1.458
+era,Normal times,90+,90+,75330,84823,88.808
+era,Normal times,90+,REO,1269,84823,1.496
+era,Normal times,90+,Paid off,507,84823,0.598
+era,Normal times,90+,Loss exit,1164,84823,1.372
+era,Normal times,90+,Sold / other exit,331,84823,0.39
+era,Normal times,REO,REO,9988,11524,86.671
+era,Normal times,REO,Loss exit,1521,11524,13.199
+era,Normal times,REO,Sold / other exit,15,11524,0.13
+forbearance,In payment pause,Current,Current,5333,6350,83.984
+forbearance,In payment pause,Current,30,858,6350,13.512
+forbearance,In payment pause,Current,60,7,6350,0.11
+forbearance,In payment pause,Current,90+,5,6350,0.079
+forbearance,In payment pause,Current,Paid off,143,6350,2.252
+forbearance,In payment pause,Current,Sold / other exit,4,6350,0.063
+forbearance,In payment pause,30,Current,1014,6452,15.716
+forbearance,In payment pause,30,30,1282,6452,19.87
+forbearance,In payment pause,30,60,4074,6452,63.143
+forbearance,In payment pause,30,90+,9,6452,0.139
+forbearance,In payment pause,30,Paid off,68,6452,1.054
+forbearance,In payment pause,30,Sold / other exit,5,6452,0.077
+forbearance,In payment pause,60,Current,633,5361,11.807
+forbearance,In payment pause,60,30,181,5361,3.376
+forbearance,In payment pause,60,60,720,5361,13.43
+forbearance,In payment pause,60,90+,3777,5361,70.453
+forbearance,In payment pause,60,Paid off,43,5361,0.802
+forbearance,In payment pause,60,Sold / other exit,7,5361,0.131
+forbearance,In payment pause,90+,Current,2169,25122,8.634
+forbearance,In payment pause,90+,30,127,25122,0.506
+forbearance,In payment pause,90+,60,190,25122,0.756
+forbearance,In payment pause,90+,90+,22350,25122,88.966
+forbearance,In payment pause,90+,Paid off,271,25122,1.079
+forbearance,In payment pause,90+,Loss exit,1,25122,0.004
+forbearance,In payment pause,90+,Sold / other exit,14,25122,0.056
+forbearance,Not in pause,Current,Current,5949117,6062917,98.123
+forbearance,Not in pause,Current,30,34504,6062917,0.569
+forbearance,Not in pause,Current,60,204,6062917,0.003
+forbearance,Not in pause,Current,90+,101,6062917,0.002
+forbearance,Not in pause,Current,Paid off,77731,6062917,1.282
+forbearance,Not in pause,Current,Loss exit,6,6062917,0.0
+forbearance,Not in pause,Current,Sold / other exit,1254,6062917,0.021
+forbearance,Not in pause,30,Current,23754,62033,38.293
+forbearance,Not in pause,30,30,27630,62033,44.541
+forbearance,Not in pause,30,60,9667,62033,15.584
+forbearance,Not in pause,30,90+,72,62033,0.116
+forbearance,Not in pause,30,Paid off,743,62033,1.198
+forbearance,Not in pause,30,Loss exit,2,62033,0.003
+forbearance,Not in pause,30,Sold / other exit,165,62033,0.266
+forbearance,Not in pause,60,Current,2484,16901,14.697
+forbearance,Not in pause,60,30,2924,16901,17.301
+forbearance,Not in pause,60,60,6258,16901,37.027
+forbearance,Not in pause,60,90+,5012,16901,29.655
+forbearance,Not in pause,60,REO,1,16901,0.006
+forbearance,Not in pause,60,Paid off,163,16901,0.964
+forbearance,Not in pause,60,Loss exit,5,16901,0.03
+forbearance,Not in pause,60,Sold / other exit,54,16901,0.32
+forbearance,Not in pause,90+,Current,3668,53650,6.837
+forbearance,Not in pause,90+,30,545,53650,1.016
+forbearance,Not in pause,90+,60,965,53650,1.799
+forbearance,Not in pause,90+,90+,46548,53650,86.762
+forbearance,Not in pause,90+,REO,550,53650,1.025
+forbearance,Not in pause,90+,Paid off,482,53650,0.898
+forbearance,Not in pause,90+,Loss exit,587,53650,1.094
+forbearance,Not in pause,90+,Sold / other exit,305,53650,0.568
+forbearance,Not in pause,REO,REO,5114,5867,87.166
+forbearance,Not in pause,REO,Loss exit,742,5867,12.647
+forbearance,Not in pause,REO,Sold / other exit,11,5867,0.187
+vintage,2007,Current,Current,2593914,2679917,96.791
+vintage,2007,Current,30,42597,2679917,1.589
+vintage,2007,Current,60,361,2679917,0.013
+vintage,2007,Current,90+,348,2679917,0.013
+vintage,2007,Current,REO,1,2679917,0.0
+vintage,2007,Current,Paid off,41517,2679917,1.549
+vintage,2007,Current,Loss exit,29,2679917,0.001
+vintage,2007,Current,Sold / other exit,1150,2679917,0.043
+vintage,2007,30,Current,28367,94043,30.164
+vintage,2007,30,30,45541,94043,48.426
+vintage,2007,30,60,19305,94043,20.528
+vintage,2007,30,90+,160,94043,0.17
+vintage,2007,30,REO,1,94043,0.001
+vintage,2007,30,Paid off,511,94043,0.543
+vintage,2007,30,Loss exit,7,94043,0.007
+vintage,2007,30,Sold / other exit,151,94043,0.161
+vintage,2007,60,Current,3407,33905,10.049
+vintage,2007,60,30,5068,33905,14.948
+vintage,2007,60,60,12490,33905,36.838
+vintage,2007,60,90+,12713,33905,37.496
+vintage,2007,60,Paid off,135,33905,0.398
+vintage,2007,60,Loss exit,25,33905,0.074
+vintage,2007,60,Sold / other exit,67,33905,0.198
+vintage,2007,90+,Current,5507,139645,3.944
+vintage,2007,90+,30,857,139645,0.614
+vintage,2007,90+,60,1753,139645,1.255
+vintage,2007,90+,90+,126452,139645,90.552
+vintage,2007,90+,REO,2547,139645,1.824
+vintage,2007,90+,Paid off,382,139645,0.274
+vintage,2007,90+,Loss exit,1673,139645,1.198
+vintage,2007,90+,Sold / other exit,474,139645,0.339
+vintage,2007,REO,REO,15899,18445,86.197
+vintage,2007,REO,Loss exit,2524,18445,13.684
+vintage,2007,REO,Sold / other exit,22,18445,0.119
+vintage,2012,Current,Current,4391010,4443387,98.821
+vintage,2012,Current,30,12559,4443387,0.283
+vintage,2012,Current,60,69,4443387,0.002
+vintage,2012,Current,90+,31,4443387,0.001
+vintage,2012,Current,Paid off,39457,4443387,0.888
+vintage,2012,Current,Loss exit,3,4443387,0.0
+vintage,2012,Current,Sold / other exit,258,4443387,0.006
+vintage,2012,30,Current,9414,21392,44.007
+vintage,2012,30,30,8006,21392,37.425
+vintage,2012,30,60,3634,21392,16.988
+vintage,2012,30,90+,20,21392,0.093
+vintage,2012,30,Paid off,287,21392,1.342
+vintage,2012,30,Loss exit,3,21392,0.014
+vintage,2012,30,Sold / other exit,28,21392,0.131
+vintage,2012,60,Current,824,5452,15.114
+vintage,2012,60,30,697,5452,12.784
+vintage,2012,60,60,1503,5452,27.568
+vintage,2012,60,90+,2332,5452,42.773
+vintage,2012,60,REO,1,5452,0.018
+vintage,2012,60,Paid off,82,5452,1.504
+vintage,2012,60,Loss exit,4,5452,0.073
+vintage,2012,60,Sold / other exit,9,5452,0.165
+vintage,2012,90+,Current,1321,17723,7.454
+vintage,2012,90+,30,164,17723,0.925
+vintage,2012,90+,60,253,17723,1.428
+vintage,2012,90+,90+,15364,17723,86.69
+vintage,2012,90+,REO,119,17723,0.671
+vintage,2012,90+,Paid off,232,17723,1.309
+vintage,2012,90+,Loss exit,212,17723,1.196
+vintage,2012,90+,Sold / other exit,58,17723,0.327
+vintage,2012,REO,REO,833,953,87.408
+vintage,2012,REO,Loss exit,118,953,12.382
+vintage,2012,REO,Sold / other exit,2,953,0.21
+vintage,2019,Current,Current,1828411,1875800,97.474
+vintage,2019,Current,30,12101,1875800,0.645
+vintage,2019,Current,60,69,1875800,0.004
+vintage,2019,Current,90+,25,1875800,0.001
+vintage,2019,Current,Paid off,35063,1875800,1.869
+vintage,2019,Current,Sold / other exit,131,1875800,0.007
+vintage,2019,30,Current,7279,18726,38.871
+vintage,2019,30,30,6002,18726,32.052
+vintage,2019,30,60,5075,18726,27.101
+vintage,2019,30,90+,21,18726,0.112
+vintage,2019,30,Paid off,343,18726,1.832
+vintage,2019,30,Sold / other exit,6,18726,0.032
+vintage,2019,60,Current,1100,6763,16.265
+vintage,2019,60,30,571,6763,8.443
+vintage,2019,60,60,1399,6763,20.686
+vintage,2019,60,90+,3627,6763,53.63
+vintage,2019,60,Paid off,63,6763,0.932
+vintage,2019,60,Sold / other exit,3,6763,0.044
+vintage,2019,90+,Current,2708,25704,10.535
+vintage,2019,90+,30,207,25704,0.805
+vintage,2019,90+,60,262,25704,1.019
+vintage,2019,90+,90+,22148,25704,86.166
+vintage,2019,90+,REO,17,25704,0.066
+vintage,2019,90+,Paid off,313,25704,1.218
+vintage,2019,90+,Loss exit,24,25704,0.093
+vintage,2019,90+,Sold / other exit,25,25704,0.097
+vintage,2019,REO,REO,115,129,89.147
+vintage,2019,REO,Loss exit,14,129,10.853
