@@ -1,0 +1,101 @@
+/// Expected loss (PD x LGD x EAD) vs realised loss, first 24 months, % of money lent.
+table expected_loss
+
+	column vintage
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vintage
+
+		annotation SummarizationSetBy = User
+
+	column loans
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: loans
+
+		annotation SummarizationSetBy = User
+
+	column lent_musd
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: none
+		sourceColumn: lent_musd
+
+		annotation SummarizationSetBy = User
+
+	column pd_as_built_pct
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: pd_as_built_pct
+
+		annotation SummarizationSetBy = User
+
+	column pd_recalibrated_pct
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: pd_recalibrated_pct
+
+		annotation SummarizationSetBy = User
+
+	column actual_default_24m_pct
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: actual_default_24m_pct
+
+		annotation SummarizationSetBy = User
+
+	column el_as_built_normal_lgd_pct
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: el_as_built_normal_lgd_pct
+
+		annotation SummarizationSetBy = User
+
+	column el_as_built_downturn_lgd_pct
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: el_as_built_downturn_lgd_pct
+
+		annotation SummarizationSetBy = User
+
+	column el_recalibrated_normal_lgd_pct
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: el_recalibrated_normal_lgd_pct
+
+		annotation SummarizationSetBy = User
+
+	column el_recalibrated_downturn_lgd_pct
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: el_recalibrated_downturn_lgd_pct
+
+		annotation SummarizationSetBy = User
+
+	column realised_24m_loss_pct
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: realised_24m_loss_pct
+
+		annotation SummarizationSetBy = User
+
+	partition expected_loss = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputsFolder & "expected_loss.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"vintage", type text}, {"loans", Int64.Type}, {"lent_musd", type number}, {"pd_as_built_pct", type number}, {"pd_recalibrated_pct", type number}, {"actual_default_24m_pct", type number}, {"el_as_built_normal_lgd_pct", type number}, {"el_as_built_downturn_lgd_pct", type number}, {"el_recalibrated_normal_lgd_pct", type number}, {"el_recalibrated_downturn_lgd_pct", type number}, {"realised_24m_loss_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

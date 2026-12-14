@@ -1,0 +1,66 @@
+/// Month-to-month moves between delinquency states (percent units).
+table roll_rate
+
+	column cut_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cut_type
+
+		annotation SummarizationSetBy = User
+
+	column cut_value
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cut_value
+
+		annotation SummarizationSetBy = User
+
+	column from_state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: from_state
+
+		annotation SummarizationSetBy = User
+
+	column to_state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: to_state
+
+		annotation SummarizationSetBy = User
+
+	column n
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: n
+
+		annotation SummarizationSetBy = User
+
+	column from_total
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: from_total
+
+		annotation SummarizationSetBy = User
+
+	column pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: pct
+
+		annotation SummarizationSetBy = User
+
+	partition roll_rate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputsFolder & "roll_rate.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"cut_type", type text}, {"cut_value", type text}, {"from_state", type text}, {"to_state", type text}, {"n", Int64.Type}, {"from_total", Int64.Type}, {"pct", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

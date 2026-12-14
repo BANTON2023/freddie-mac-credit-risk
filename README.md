@@ -9,7 +9,23 @@ Real-data follow-on to the synthetic `credit-risk-analytics` project. It uses Fr
 
 > **Expected Loss = PD × LGD × EAD**
 
-**Results:** five findings in [REPORT.md](REPORT.md); interactive dashboard at https://claude.ai/artifact/1NUbyUShmZyMGGrQTfjRiw (private until shared).
+**Results:** five findings in [REPORT.md](REPORT.md); study plan in [LEARNING.md](LEARNING.md); Power BI report [powerbi/FreddieMacCreditRisk.pbix](powerbi/FreddieMacCreditRisk.pbix) (built by `scripts/build_powerbi.py`); interactive dashboard at https://claude.ai/artifact/1NUbyUShmZyMGGrQTfjRiw (private until shared).
+
+## The simple story (start here)
+
+**Banks lend people money to buy houses. Most people pay it back. Some don't, and the bank loses money. This project asks: can we guess who won't pay, and how much the bank will lose?**
+
+1. **Get real records.** Freddie Mac shared 150,000 real home loans from 2007, 2012 and 2019, with every monthly payment: paid, or late.
+2. **Sort them into labelled boxes.** The records go into a database in layers: raw → cleaned → one line per loan → answers.
+3. **Check for mistakes.** 25 automatic checks make sure nothing is missing, doubled or impossible. All pass.
+4. **Decide what "failed to pay" means.** 90 days late, or the house taken back. COVID payment pauses are counted both ways.
+5. **Follow each year's loans as they grow up.** 2007 loans went bad about 10 times as often as 2012 loans, because house prices fell and jobs were lost.
+6. **Watch people slip and recover.** Once someone is 60 days late, how often do they get worse? How often do they catch up?
+7. **Build a guessing machine.** A score from facts known on day one (credit score, debts, deposit size) ranks who is riskier. It works on 2019 loans it never saw.
+8. **Count the lost money.** When a loan fails, how much does the bank really lose after selling the house? Then compare the guess with what really happened.
+9. **Tell the story.** [REPORT.md](REPORT.md) has the five findings, the dashboard shows them as charts, and [LEARNING.md](LEARNING.md) is a study plan with videos for each step.
+
+**The big lesson:** in normal years the guess was very close (0.09% expected vs 0.07% lost). In the 2007 crisis, real losses were almost 4 times even the "bad times" guess, because more people failed *and* each failure cost more.
 
 ## Data rules (read before sharing anything)
 
@@ -68,6 +84,7 @@ python scripts/chart_vintages.py    # step 5: outputs/vintage_curves.png + vinta
 python scripts/chart_roll_rates.py  # step 6: outputs/roll_rates.png + roll_rate.csv
 python scripts/pd_scorecard.py      # step 7: PD scorecard -> outputs/pd_*.csv, pd_metrics.txt, pd_scorecard.png
 python scripts/expected_loss.py     # step 8: EL = PD x LGD x EAD -> outputs/expected_loss.*
+python scripts/build_powerbi.py     # step 9: Power BI report -> powerbi/FreddieMacCreditRisk.pbip (open, refresh, save as .pbix)
 ```
 
 The database (about 2.5 GB) is written to `%USERPROFILE%\freddie-data\freddie.db`, outside OneDrive, so OneDrive doesn't try to sync it. Set `FREDDIE_DB` to put it somewhere else.

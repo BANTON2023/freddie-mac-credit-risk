@@ -1,0 +1,76 @@
+/// Share of each vintage's loans that had defaulted by each month of age, by FICO band (percent units).
+table vintage_curve
+
+	column vintage
+		dataType: string
+		summarizeBy: none
+		sourceColumn: vintage
+
+		annotation SummarizationSetBy = User
+
+	column segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = User
+
+	column loan_age
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: loan_age
+
+		annotation SummarizationSetBy = User
+
+	column loans
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: loans
+
+		annotation SummarizationSetBy = User
+
+	column cum_default_pct
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: cum_default_pct
+
+		annotation SummarizationSetBy = User
+
+	column cum_default_ex_fb_pct
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: cum_default_ex_fb_pct
+
+		annotation SummarizationSetBy = User
+
+	column cum_default_upb_pct
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: cum_default_upb_pct
+
+		annotation SummarizationSetBy = User
+
+	column cum_paid_off_pct
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: cum_paid_off_pct
+
+		annotation SummarizationSetBy = User
+
+	partition vintage_curve = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputsFolder & "vintage_curve.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"vintage", type text}, {"segment", type text}, {"loan_age", Int64.Type}, {"loans", Int64.Type}, {"cum_default_pct", type number}, {"cum_default_ex_fb_pct", type number}, {"cum_default_upb_pct", type number}, {"cum_paid_off_pct", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

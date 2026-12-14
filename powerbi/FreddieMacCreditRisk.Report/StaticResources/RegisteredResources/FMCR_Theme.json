@@ -1,0 +1,26 @@
+{
+  "name": "Freddie Mac Credit Risk",
+  "dataColors": [
+    "#257DE0",
+    "#F47230",
+    "#00B894",
+    "#EDA100",
+    "#E87BA4",
+    "#008300",
+    "#6250D6",
+    "#E34948"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0B0B0B",
+  "tableAccent": "#257DE0",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#52514E"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#52514E"
+    }
+  }
+}

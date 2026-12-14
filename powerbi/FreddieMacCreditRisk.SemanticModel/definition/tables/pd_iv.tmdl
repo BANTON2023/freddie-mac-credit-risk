@@ -1,0 +1,54 @@
+/// Information value of each borrower trait, and whether it is in the PD model.
+table pd_iv
+
+	column trait
+		dataType: string
+		summarizeBy: none
+		sourceColumn: trait
+
+		annotation SummarizationSetBy = User
+
+	column information_value
+		dataType: double
+		formatString: 0.000
+		summarizeBy: none
+		sourceColumn: information_value
+
+		annotation SummarizationSetBy = User
+
+	column strength
+		dataType: string
+		summarizeBy: none
+		sourceColumn: strength
+
+		annotation SummarizationSetBy = User
+
+	column in_model
+		dataType: string
+		summarizeBy: none
+		sourceColumn: in_model
+
+		annotation SummarizationSetBy = User
+
+	column excluded_because
+		dataType: string
+		summarizeBy: none
+		sourceColumn: excluded_because
+
+		annotation SummarizationSetBy = User
+
+	column 'Status' = IF ( pd_iv[in_model] = "True", "In the model", "Left out" )
+		dataType: string
+		summarizeBy: none
+
+	partition pd_iv = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputsFolder & "pd_iv.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"trait", type text}, {"information_value", type number}, {"strength", type text}, {"in_model", type text}, {"excluded_because", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,101 @@
+/// Loss given default by vintage, LTV band and mortgage insurance (percent units).
+table lgd
+
+	column cut_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cut_type
+
+		annotation SummarizationSetBy = User
+
+	column cut_value
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cut_value
+
+		annotation SummarizationSetBy = User
+
+	column defaults
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: defaults
+
+		annotation SummarizationSetBy = User
+
+	column cured
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: cured
+
+		annotation SummarizationSetBy = User
+
+	column loss_exits
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: loss_exits
+
+		annotation SummarizationSetBy = User
+
+	column unresolved
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: unresolved
+
+		annotation SummarizationSetBy = User
+
+	column cure_rate_pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: cure_rate_pct
+
+		annotation SummarizationSetBy = User
+
+	column lgd_pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: lgd_pct
+
+		annotation SummarizationSetBy = User
+
+	column severity_pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: severity_pct
+
+		annotation SummarizationSetBy = User
+
+	column lgd_balance_weighted_pct
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: lgd_balance_weighted_pct
+
+		annotation SummarizationSetBy = User
+
+	column total_loss_musd
+		dataType: double
+		formatString: #,0.0
+		summarizeBy: none
+		sourceColumn: total_loss_musd
+
+		annotation SummarizationSetBy = User
+
+	partition lgd = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputsFolder & "lgd.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"cut_type", type text}, {"cut_value", type text}, {"defaults", Int64.Type}, {"cured", Int64.Type}, {"loss_exits", Int64.Type}, {"unresolved", Int64.Type}, {"cure_rate_pct", type number}, {"lgd_pct", type number}, {"severity_pct", type number}, {"lgd_balance_weighted_pct", type number}, {"total_loss_musd", type number}}, "en-US"),
+				    Filtered = Table.SelectRows(Typed, each [cut_type] <> "vintage_ltv")
+				in
+				    Filtered
+
+	annotation PBI_ResultType = Table

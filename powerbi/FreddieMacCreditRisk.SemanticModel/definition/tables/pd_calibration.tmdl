@@ -1,0 +1,57 @@
+/// Predicted PD vs actual 24-month default rate in ten risk bands (1 = riskiest).
+table pd_calibration
+
+	column set
+		dataType: string
+		summarizeBy: none
+		sourceColumn: set
+
+		annotation SummarizationSetBy = User
+
+	column band
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: band
+
+		annotation SummarizationSetBy = User
+
+	column loans
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: loans
+
+		annotation SummarizationSetBy = User
+
+	column predicted_pd
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: predicted_pd
+
+		annotation SummarizationSetBy = User
+
+	column actual_bad_rate
+		dataType: double
+		formatString: 0.00%
+		summarizeBy: none
+		sourceColumn: actual_bad_rate
+
+		annotation SummarizationSetBy = User
+
+	column 'Loans shown' = SWITCH ( pd_calibration[set], "train", "Training loans", "test", "Held-out 2007/2012 loans", "oot_2019", "2019 loans (out of time)", pd_calibration[set] )
+		dataType: string
+		summarizeBy: none
+
+	partition pd_calibration = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputsFolder & "pd_calibration.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"set", type text}, {"band", Int64.Type}, {"loans", Int64.Type}, {"predicted_pd", type number}, {"actual_bad_rate", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

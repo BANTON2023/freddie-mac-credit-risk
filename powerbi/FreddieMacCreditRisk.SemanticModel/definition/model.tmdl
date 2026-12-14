@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["OutputsFolder", "vintage_curve", "roll_rate", "pd_iv", "pd_calibration", "pd_metrics", "lgd", "expected_loss"]
+
+ref table vintage_curve
+ref table roll_rate
+ref table pd_iv
+ref table pd_calibration
+ref table pd_metrics
+ref table lgd
+ref table expected_loss
+ref table 'Default rule'
+ref table _Measures

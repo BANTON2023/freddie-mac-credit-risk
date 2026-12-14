@@ -1,0 +1,25 @@
+/// Chooses whether COVID payment pauses count as defaults in the vintage chart.
+table 'Default rule'
+
+	column Rule
+		dataType: string
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rule]
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order]
+
+	partition 'Default rule' = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Rule", STRING, "Order", INTEGER,
+				    { { "Counting COVID payment pauses", 1 }, { "Not counting COVID payment pauses", 2 } }
+				)

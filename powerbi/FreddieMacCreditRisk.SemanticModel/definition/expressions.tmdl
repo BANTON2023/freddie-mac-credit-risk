@@ -1,0 +1,4 @@
+/// Folder holding the aggregate CSVs (the project's outputs folder), ending with a slash.
+expression OutputsFolder = "C:/Users/BIG AUSTIN/OneDrive/Documents/MY PUBLICATIONS/freddie-mac-credit-risk/outputs/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_ResultType = Text

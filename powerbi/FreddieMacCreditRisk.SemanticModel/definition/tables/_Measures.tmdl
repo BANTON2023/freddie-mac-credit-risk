@@ -1,0 +1,123 @@
+/// Home table for all report measures.
+table _Measures
+
+	/// Loss on 2007 loans in their first 24 months, % of money lent.
+	measure '2007 Realised Loss' = CALCULATE ( SUM ( expected_loss[realised_24m_loss_pct] ), expected_loss[vintage] = "2007" ) / 100
+		formatString: 0.00%
+		displayFolder: Headline
+
+	measure '2007 Stress Estimate' = CALCULATE ( SUM ( expected_loss[el_recalibrated_downturn_lgd_pct] ), expected_loss[vintage] = "2007" ) / 100
+		formatString: 0.00%
+		displayFolder: Headline
+
+	measure '2007 Realised vs Stress' = DIVIDE ( [2007 Realised Loss], [2007 Stress Estimate] )
+		formatString: 0.0"×"
+		displayFolder: Headline
+
+	/// Recalibrated PD x normal LGD x EAD for 2019 loans.
+	measure '2019 Expected Loss' = CALCULATE ( SUM ( expected_loss[el_recalibrated_normal_lgd_pct] ), expected_loss[vintage] = "2019" ) / 100
+		formatString: 0.00%
+		displayFolder: Headline
+
+	measure '2019 Realised Loss' = CALCULATE ( SUM ( expected_loss[realised_24m_loss_pct] ), expected_loss[vintage] = "2019" ) / 100
+		formatString: 0.00%
+		displayFolder: Headline
+
+	measure '2019 Expected As Built' = CALCULATE ( SUM ( expected_loss[el_as_built_normal_lgd_pct] ), expected_loss[vintage] = "2019" ) / 100
+		formatString: 0.00%
+		displayFolder: Headline
+
+	/// Out-of-time ranking power: 0.5 = coin flip, 1 = perfect.
+	measure 'AUC 2019' = CALCULATE ( MAX ( pd_metrics[auc] ), pd_metrics[set] = "oot_2019" )
+		formatString: 0.000
+		displayFolder: Headline
+
+	measure 'AUC Test' = CALCULATE ( MAX ( pd_metrics[auc] ), pd_metrics[set] = "test" )
+		formatString: 0.000
+		displayFolder: Headline
+
+	/// Share of the balance lost per default, counting cures as zero.
+	measure 'LGD All Defaults' = CALCULATE ( MAX ( lgd[lgd_pct] ), lgd[cut_value] = "All defaults" ) / 100
+		formatString: 0.0%
+		displayFolder: Headline
+
+	measure 'Cure Rate All' = CALCULATE ( MAX ( lgd[cure_rate_pct] ), lgd[cut_value] = "All defaults" ) / 100
+		formatString: 0%
+		displayFolder: Headline
+
+	measure 'Caption 2007' = "Stress estimate " & FORMAT ( [2007 Stress Estimate], "0.00%" ) & "  ·  real loss " & FORMAT ( [2007 Realised vs Stress], "0.0" ) & "× higher"
+		displayFolder: Captions
+
+	measure 'Caption 2019' = "Expected " & FORMAT ( [2019 Expected Loss], "0.00%" ) & " (model as built: " & FORMAT ( [2019 Expected As Built], "0.00%" ) & ")"
+		displayFolder: Captions
+
+	measure 'Caption AUC' = "Held-out 2007/2012 loans: " & FORMAT ( [AUC Test], "0.000" )
+		displayFolder: Captions
+
+	measure 'Caption LGD' = FORMAT ( [Cure Rate All], "0%" ) & " of defaults cured with no loss"
+		displayFolder: Captions
+
+	/// Share of loans that had defaulted by each month of age, for the chosen credit-score band and rule.
+	measure 'Cumulative Default %' =
+			VAR Seg = SELECTEDVALUE ( vintage_curve[segment], "All" )
+			VAR Rule = SELECTEDVALUE ( 'Default rule'[Rule], "Counting COVID payment pauses" )
+			VAR Counting = CALCULATE ( AVERAGE ( vintage_curve[cum_default_pct] ), vintage_curve[segment] = Seg )
+			VAR NotCounting = CALCULATE ( AVERAGE ( vintage_curve[cum_default_ex_fb_pct] ), vintage_curve[segment] = Seg )
+			RETURN DIVIDE ( IF ( Rule = "Counting COVID payment pauses", Counting, NotCounting ), 100 )
+		formatString: 0.0%
+		displayFolder: Charts
+
+	measure 'Model as built' = DIVIDE ( SUM ( expected_loss[el_as_built_normal_lgd_pct] ), 100 )
+		formatString: 0.00%
+		displayFolder: Expected loss
+
+	measure 'Recalibrated to normal times' = DIVIDE ( SUM ( expected_loss[el_recalibrated_normal_lgd_pct] ), 100 )
+		formatString: 0.00%
+		displayFolder: Expected loss
+
+	measure 'Recalibrated + downturn LGD (stress)' = DIVIDE ( SUM ( expected_loss[el_recalibrated_downturn_lgd_pct] ), 100 )
+		formatString: 0.00%
+		displayFolder: Expected loss
+
+	measure 'Really lost' = DIVIDE ( SUM ( expected_loss[realised_24m_loss_pct] ), 100 )
+		formatString: 0.00%
+		displayFolder: Expected loss
+
+	measure 'Predicted' =
+			VAR S = SELECTEDVALUE ( pd_calibration[Loans shown], "2019 loans (out of time)" )
+			RETURN CALCULATE ( AVERAGE ( pd_calibration[predicted_pd] ), pd_calibration[Loans shown] = S )
+		formatString: 0.0%
+		displayFolder: Calibration
+
+	measure 'Actual' =
+			VAR S = SELECTEDVALUE ( pd_calibration[Loans shown], "2019 loans (out of time)" )
+			RETURN CALCULATE ( AVERAGE ( pd_calibration[actual_bad_rate] ), pd_calibration[Loans shown] = S )
+		formatString: 0.0%
+		displayFolder: Calibration
+
+	measure 'Information Value' = SUM ( pd_iv[information_value] )
+		formatString: 0.00
+		displayFolder: Charts
+
+	measure '60 → 90+ next month' = CALCULATE ( MAX ( roll_rate[pct] ), roll_rate[from_state] = "60", roll_rate[to_state] = "90+" ) / 100
+		formatString: 0.0%
+		displayFolder: Roll rates
+
+	measure '90+ → current next month' = CALCULATE ( MAX ( roll_rate[pct] ), roll_rate[from_state] = "90+", roll_rate[to_state] = "Current" ) / 100
+		formatString: 0.0%
+		displayFolder: Roll rates
+
+	measure '30 → 60 next month' = CALCULATE ( MAX ( roll_rate[pct] ), roll_rate[from_state] = "30", roll_rate[to_state] = "60" ) / 100
+		formatString: 0.0%
+		displayFolder: Roll rates
+
+	column Value
+		dataType: string
+		isHidden
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Value", BLANK () )
